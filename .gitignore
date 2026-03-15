@@ -207,3 +207,31 @@ output/
 # ChromaDB knowledge base (generated files)
 dnd_knowledge_base/
 **/dnd_knowledge_base/
+
+
+
+
+
+# Environment / secrets
+.env
+.env.*
+*.key
+*.pem
+*.token
+
+# AWS credentials
+.aws/
+
+# AgentCore files
+.bedrock_agentcore.yaml
+agentcore_config.yaml
+
+# Model artifacts
+models/
+checkpoints/
+
+# Temporary outputs
+output/
+outputs/
+data/
+logs/

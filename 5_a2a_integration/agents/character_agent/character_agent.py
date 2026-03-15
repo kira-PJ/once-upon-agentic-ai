@@ -92,7 +92,7 @@ def create_character(
     """
     Character details respecting the GameCharacters object fields.
     Roll a dice to generate the stats_dic (ability scores). 
-    When rolling ability scores, remember the traditional method: roll 4d6, drop the lowest die.
+    When rolling ability scores, remember the traditional method: roll 4d6, drop the lowest dice.
     
     Args:
         name: Character's name
@@ -154,7 +154,9 @@ agent = Agent(
     # TODO: Configure the Character Agent with:
     # - model: optional
     # - tools: List the tools
+    tools=[find_character_by_name, list_all_characters, create_character],
     # - name: "Character Creator Agent"
+    name= "Character Creator Agent",
     description= DESCRIPTION,
     system_prompt= SYSTEM_PROMPT
 )
@@ -162,8 +164,9 @@ agent = Agent(
 # TODO: Create an A2AServer instance with:
 # - agent: The agent instance created above
 # - port: 8001 (Character Agent port)
-a2a_server = None
+a2a_server = A2AServer(agent=agent, port=8001)
 
 if __name__ == "__main__":
     # TODO: Start the A2A server
+    a2a_server.serve()
     pass

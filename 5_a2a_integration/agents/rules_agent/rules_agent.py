@@ -77,7 +77,9 @@ agent = Agent(
     # TODO: Configure the agent with:
     # - model: Optional
     # - tools: List containing the query_dnd_rules tool
+    tools=[query_dnd_rules],
     # - name: "Rules Agent"
+    name= "Rules Agent",
     description= DESCRIPTION,
     system_prompt= SYSTEM_PROMPT
 )
@@ -85,8 +87,9 @@ agent = Agent(
 # TODO: Create an A2AServer instance with:
 # - agent: The agent instance created above
 # - port: 8000 (Rules Agent port)
-a2a_server = None
+a2a_server = A2AServer(agent=agent, port=8000)
 
 if __name__ == "__main__":
     # TODO: Start the A2A server
+    a2a_server.serve()
     pass
